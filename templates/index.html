@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Salah Islam Salah — Personal Blog{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">👋 Welcome to my world</div>
+    <h1>I'm <span class="gradient-text">Salah Islam Salah</span></h1>
+    <p class="subtitle">17-year-old passionate about programming, sports and travel. Building cool things and
+        exploring the world one adventure at a time.</p>
+    <div class="hero-cta">
+        <a href="/salah" class="btn btn-primary" onclick="playNotification()">📰 Salah News</a>
+        <a href="/ahmed" class="btn btn-outline" onclick="playNotification()">👤 About Ahmed</a>
+        <a href="https://wa.me/1234567890" class="btn btn-whatsapp" target="_blank" onclick="playNotification()">
+            📱 WhatsApp
+        </a>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-number">17</div>
+            <div class="stat-label">Years Old</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Passions</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Ambitions</div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE / JOURNEY -->
+<section>
+    <h2 class="section-title">My Journey</h2>
+    <p class="section-subtitle">Milestones that define my path so far</p>
+
+    <div class="experience-timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-date">2024 - Present</span>
+                <h3>Freelance Developer & Learner</h3>
+                <p>Building custom websites, learning Flask, Python, and modern web technologies. Constantly shipping
+                    new projects.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-date">2022 - Present</span>
+                <h3>High School Student</h3>
+                <p>Focusing on Computer Science and Mathematics. Captain of the school football team.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PASSIONS -->
+<section>
+    <h2 class="section-title">What I Love</h2>
+    <p class="section-subtitle">The things that fuel my journey every single day</p>
+
+    <div class="passions-grid">
+        <div class="passion-card">
+            <span class="icon">💻</span>
+            <h3>Programming</h3>
+            <p>Building websites, apps and solving problems with code. Currently learning Flask, Python and web
+                development.</p>
+        </div>
+        <div class="passion-card">
+            <span class="icon">⚽</span>
+            <h3>Sports</h3>
+            <p>Staying active through football and other sports. Competition drives me to push my limits every
+                day.</p>
+        </div>
+        <div class="passion-card">
+            <span class="icon">✈️</span>
+            <h3>Travel</h3>
+            <p>Exploring new places, cultures and meeting people from around the world. Adventure is out there!
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT ME -->
+<section class="about-section">
+    <div class="about-card">
+        <div class="about-avatar">🧑‍💻</div>
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p class="about-age">📍 17 years old • Student & Developer</p>
+            <p>Hey there! I'm Salah Islam Salah. I'm a 17-year-old who's passionate about technology, sports and
+                exploring the world. I spend my days learning how to code, playing football, and dreaming about
+                my next travel destination. This blog is my personal space to share my journey and connect with
+                others who share similar interests.</p>
+            <div class="about-tags">
+                <span>🐍 Python</span>
+                <span>🌐 Flask</span>
+                <span>⚽ Football</span>
+                <span>🌍 Explorer</span>
+                <span>📚 Student</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

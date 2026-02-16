@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Salah Blog{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/" class="logo">✦ Salah</a>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+            <li><a href="/ahmed" class="{% if request.path == '/ahmed' %}active{% endif %}">Ahmed</a></li>
+            <li><a href="/salah" class="{% if request.path == '/salah' %}active{% endif %}">Salah News</a></li>
+            <!-- Check if 'user' is passed in context. We'll ensure it is in main.py -->
+            {% if user %}
+            <li><a href="/logout" class="btn btn-outline" style="padding:8px 18px;">Logout</a></li>
+            {% else %}
+            <li><a href="/login" class="btn btn-primary" style="padding:8px 18px;">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- NOTIFICATION SOUND -->
+    <audio id="notification-sound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"
+        preload="auto"></audio>
+
+    <script>
+        function playNotification() {
+            const audio = document.getElementById("notification-sound");
+            // Simple pop sound data uri (shortened for brevity, typically longer)
+            // Using a genuine short beep base64 for better effect
+            audio.src = "data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU";
+            // actually let's use a real short beep
+            audio.src = "https://actions.google.com/sounds/v1/cartoon/pop.ogg";
+            audio.play().catch(e => console.log("Audio play failed", e));
+        }
+    </script>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 <a href="/">Salah Islam Salah</a> — Made with ❤️ and Python</p>
+        <div class="social-links" style="margin-top: 10px;">
+            <a href="https://wa.me/1234567890" target="_blank"
+                style="color: #25D366; font-weight: bold; display: inline-flex; align-items: center; gap: 5px;">
+                <span>📱</span> Chat on WhatsApp
+            </a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

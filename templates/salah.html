@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Salah News — Latest Updates{% endblock %}
+
+{% block content %}
+<!-- HEADER -->
+<div class="news-header">
+    <h1>📰 Salah News</h1>
+    <p class="welcome-user">Welcome back, {{ user }}! Here are the latest updates.</p>
+</div>
+
+<!-- NEWS GRID -->
+<div class="news-grid">
+
+    {% for item in news_data %}
+    <div class="news-card">
+        <div class="news-card-banner"
+            style="background-image: url('{{ item.image }}'); background-size: cover; background-position: center;">
+            <div
+                style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);">
+            </div>
+            <span class="banner-icon" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">{{ item.icon }}</span>
+        </div>
+        <div class="news-card-body">
+            <span class="news-tag">{{ item.tag }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.content }}</p>
+
+            <div class="news-meta">
+                <span>📅 {{ item.date }}</span>
+                <span>•</span>
+                <span>🕐 {{ item.read_time }}</span>
+            </div>
+
+            <!-- ACTIONS ROW -->
+            <div class="news-actions">
+                <a href="/react/news/{{ item.id }}" class="action-btn like-btn">
+                    ❤️ {{ item.likes }} Likes
+                </a>
+            </div>
+
+            <!-- COMMENTS SECTION -->
+            <div class="comments-section">
+                <h4>💬 Comments</h4>
+
+                {% if item.comments %}
+                <div class="comments-list">
+                    {% for comment in item.comments %}
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-author">{{ comment.author }}</span>
+                            <a href="/react/comment/{{ comment.id }}" class="comment-like">
+                                ❤️ {{ comment.likes }}
+                            </a>
+                        </div>
+                        <p class="comment-text">{{ comment.text }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="no-comments">No comments yet. Be the first!</p>
+                {% endif %}
+
+                <!-- ADD COMMENT FORM -->
+                <form action="/add_comment/{{ item.id }}" method="POST" class="comment-form">
+                    <input type="text" name="comment" placeholder="Write a comment..." required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}
